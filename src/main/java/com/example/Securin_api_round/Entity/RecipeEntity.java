@@ -1,16 +1,12 @@
 package com.example.Securin_api_round.Entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.*;
+import com.example.Securin_api_round.Converter.NutrientsConverter;
+import com.example.Securin_api_round.DTO.NutrientsDTO;
+import jakarta.persistence.*;
+import lombok.Data;
 
 @Entity
-@Table(name = "recipe")
+@Table(name = "recipes")
 @Data
 public class RecipeEntity {
 
@@ -20,14 +16,17 @@ public class RecipeEntity {
 
     private String title;
     private String cuisine;
-    private float rating;
+    private Float rating;
     private int prep_time;
     private int cook_time;
     private int total_time;
 
     @Column(columnDefinition = "TEXT")
     private String description;
-    @Embedded
-    private Nutrients nutrients;
+
+    @Convert(converter = NutrientsConverter.class)
+    @Column(columnDefinition = "json")
+    private NutrientsDTO nutrients;
+
     private String serves;
 }
